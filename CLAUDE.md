@@ -14,7 +14,7 @@
 
 ## 他サイトのコピーを置かない（重要）
 - 映画祭サイトの正は `yolo-film-festival` リポジトリ（Vercel: https://yolo-film-festival.vercel.app/ 。旧GitHub Pagesは2026-07-27に停止済み）
-- 映画「ラストコール」サイトの正は `last-call-movie` リポジトリ（https://last-call-movie.vercel.app/ ）
+- 映画「ラストコール」サイトの正は `last-call-movie` リポジトリ（https://lastcall.creativeyolo.com/ ）
 - Creative YOLO 公式サイトの正は `yolo-official` リポジトリ
 過去にこのリポジトリ内へ複製（`film-festival/` `last-call/` `public/film-festival/` `public/last-call/` `public/creative-yolo/`）が置かれたが、本家より古く逆移植すべき変更も無いことを確認済み。**2026-09-10 にすべて削除済み**（あわせて `next.config.mjs` の `/film-festival`・`/last-call` rewrite も撤去）。再び複製せず、リンクで接続する。
 

@@ -60,7 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav className="footer__links" aria-label="Creative YOLO 関連リンク">
               <a href="https://yolo-official.vercel.app/" target="_blank" rel="noopener">Creative YOLO</a>
               <a href="https://yolo-film-festival.vercel.app/" target="_blank" rel="noopener">映画祭</a>
-              <a href="https://last-call-movie.vercel.app/" target="_blank" rel="noopener">ラストコール</a>
+              <a href="https://lastcall.creativeyolo.com/" target="_blank" rel="noopener">ラストコール</a>
               <a href="https://www.instagram.com/creative.yolo/" target="_blank" rel="noopener">Instagram</a>
             </nav>
             <span className="muted">※ 掲載モデルの所属事務所は各プロフィールに明記しています。</span>
