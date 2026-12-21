@@ -38,6 +38,9 @@ export interface Reservation {
   created_at: string;
 }
 
+/** 公開向け（予約者名を含めない）予約型 */
+export type PublicReservation = Omit<Reservation, "visitor_name">;
+
 export type SlotType = "reserved_quota" | "walkin";
 
 export interface Slot {

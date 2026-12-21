@@ -56,10 +56,17 @@ create policy models_public_read on public.models for select using (true);
 drop policy if exists reservations_public_read on public.reservations;
 create policy reservations_public_read on public.reservations for select using (true);
 
--- パスコード・メールは公開ロールから読めないよう列単位で権限を絞る
--- （service role は所有者権限で引き続き読める）
-revoke select (passcode) on public.models from anon, authenticated;
-revoke select (email) on public.models from anon, authenticated;
+-- 表全体の select 権限が残っていると列単位の revoke は効かないため、
+-- 表の権限を外してから公開してよい列だけを許可し直す
+-- （service role の権限は変更しない）
+revoke select on public.models from public, anon, authenticated;
+grant select (id, name, agency, instagram, genre, profile, photo_url, fee,
+  available_start, available_end, status, is_active, creator_type, created_at)
+  on public.models to anon, authenticated;
+
+revoke select on public.reservations from public, anon, authenticated;
+grant select (id, model_id, date, start_time, created_at)
+  on public.reservations to anon, authenticated;
 
 -- realtime（モデル管理画面の自動反映を Realtime でも使いたい場合に有効化）
 -- alter publication supabase_realtime add table public.reservations;
