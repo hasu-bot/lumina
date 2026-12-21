@@ -1,5 +1,5 @@
 import { getPublicClient, getServiceClient } from "./supabase";
-import type { Model, PublicModel, Reservation } from "./types";
+import type { Model, PublicModel, PublicReservation, Reservation } from "./types";
 
 /**
  * マイグレーション未適用などで指定カラムが存在しない場合のエラーか判定する。
@@ -78,9 +78,22 @@ export async function getPendingModelsAdmin(): Promise<Model[]> {
   return (data ?? []) as Model[];
 }
 
-/** 指定モデル・指定日の予約一覧 */
-export async function getReservations(modelId: string, date: string): Promise<Reservation[]> {
+/** 公開用: 指定モデル・指定日の予約一覧（予約者名は取得しない） */
+export async function getReservations(modelId: string, date: string): Promise<PublicReservation[]> {
   const supabase = getPublicClient();
+  const { data, error } = await supabase
+    .from("reservations")
+    .select("id,model_id,date,start_time,created_at")
+    .eq("model_id", modelId)
+    .eq("date", date)
+    .order("start_time", { ascending: true });
+  if (error) throw new Error(`予約一覧の取得に失敗: ${error.message}`);
+  return (data ?? []) as PublicReservation[];
+}
+
+/** モデル管理画面用: 予約者名を含む予約一覧（特権取得。ログイン確認後にのみ呼ぶ） */
+export async function getReservationsWithNames(modelId: string, date: string): Promise<Reservation[]> {
+  const supabase = getServiceClient();
   const { data, error } = await supabase
     .from("reservations")
     .select("*")

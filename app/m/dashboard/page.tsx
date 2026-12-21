@@ -4,7 +4,7 @@ import { StatusBadge } from "@/components/StatusBadge";
 import { PhotoUploadForm } from "@/components/PhotoUploadForm";
 import { AvailabilityForm } from "@/components/AvailabilityForm";
 import { getServiceClient } from "@/lib/supabase";
-import { getReservations } from "@/lib/data";
+import { getReservationsWithNames } from "@/lib/data";
 import { getModelSession } from "@/lib/session";
 import { setModelStatus, modelLogout } from "@/app/actions/model";
 import { buildSlots, normalizeTime } from "@/lib/slots";
@@ -25,7 +25,7 @@ export default async function ModelDashboardPage() {
   if (!model) redirect("/m/login");
 
   const date = todayJST();
-  const reservations = await getReservations(model.id, date);
+  const reservations = await getReservationsWithNames(model.id, date);
   const slots = buildSlots(model.available_start, model.available_end, reservations);
   const now = Date.now();
 

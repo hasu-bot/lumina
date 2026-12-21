@@ -1,6 +1,9 @@
-import type { Reservation, Slot, SlotType } from "./types";
+import type { PublicReservation, Reservation, Slot, SlotType } from "./types";
 
 export const SLOT_MINUTES = 30;
+
+/** 予約者名は管理画面用の取得時のみ含まれる */
+type SlotReservation = PublicReservation & Partial<Pick<Reservation, "visitor_name">>;
 
 /** "HH:MM" / "HH:MM:SS" → 分(0-1439)。不正値は null。 */
 export function toMinutes(time: string | null | undefined): number | null {
@@ -36,13 +39,13 @@ export function normalizeTime(time: string | null | undefined): string {
 export function buildSlots(
   availableStart: string | null | undefined,
   availableEnd: string | null | undefined,
-  reservations: Reservation[] = []
+  reservations: SlotReservation[] = []
 ): Slot[] {
   const start = toMinutes(availableStart);
   const end = toMinutes(availableEnd);
   if (start === null || end === null || end <= start) return [];
 
-  const bookedByStart = new Map<string, Reservation>();
+  const bookedByStart = new Map<string, SlotReservation>();
   for (const r of reservations) {
     bookedByStart.set(normalizeTime(r.start_time), r);
   }
@@ -69,7 +72,7 @@ export function isBookable(
   availableStart: string | null | undefined,
   availableEnd: string | null | undefined,
   startTime: string,
-  reservations: Reservation[] = []
+  reservations: SlotReservation[] = []
 ): boolean {
   const target = normalizeTime(startTime);
   const slot = buildSlots(availableStart, availableEnd, reservations).find((s) => s.start === target);
